@@ -1,0 +1,8 @@
+data/
+scores/
+scores_tiny/
+tiny_models/
+runs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
