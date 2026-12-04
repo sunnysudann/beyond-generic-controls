@@ -1,0 +1,13 @@
+tau,system,generic_ndcg10,specific_ndcg10,specific_p
+0.05,Popularity,0.7019,0.1103,nan
+0.05,TF-IDF (Q-bridge),0.4863,0.2211,2.283054365708508e-05
+0.05,Classifier: one-vs-rest logistic regression (Q-bridge),0.8252,0.4401,1.570577869243168e-25
+0.1,Popularity,0.7175,0.1868,nan
+0.1,TF-IDF (Q-bridge),0.5949,0.2379,0.03300142065390027
+0.1,Classifier: one-vs-rest logistic regression (Q-bridge),0.8425,0.5365,9.189637400246224e-35
+0.15,Popularity,0.7215,0.1694,nan
+0.15,TF-IDF (Q-bridge),0.6328,0.2233,0.018248042891861434
+0.15,Classifier: one-vs-rest logistic regression (Q-bridge),0.8456,0.5077,1.833543644558461e-37
+0.2,Popularity,0.7383,0.264,nan
+0.2,TF-IDF (Q-bridge),0.6517,0.2549,0.4699158123535432
+0.2,Classifier: one-vs-rest logistic regression (Q-bridge),0.8561,0.553,5.94523670811955e-39

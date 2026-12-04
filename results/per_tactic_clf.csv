@@ -1,0 +1,40 @@
+system,tactic,n,specific_ndcg10
+Popularity,collection,23,0.2322
+Popularity,command-and-control,20,0.2232
+Popularity,credential-access,50,0.1607
+Popularity,defense-evasion,90,0.1745
+Popularity,discovery,7,0.0454
+Popularity,execution,27,0.2817
+Popularity,exfiltration,12,0.1396
+Popularity,impact,25,0.2492
+Popularity,initial-access,19,0.1214
+Popularity,lateral-movement,17,0.2018
+Popularity,persistence,65,0.1851
+Popularity,privilege-escalation,50,0.2199
+Popularity,reconnaissance,6,0.086
+TF-IDF (Q-bridge),collection,23,0.2386
+TF-IDF (Q-bridge),command-and-control,20,0.2492
+TF-IDF (Q-bridge),credential-access,50,0.2222
+TF-IDF (Q-bridge),defense-evasion,90,0.1866
+TF-IDF (Q-bridge),discovery,7,0.0497
+TF-IDF (Q-bridge),execution,27,0.3293
+TF-IDF (Q-bridge),exfiltration,12,0.3096
+TF-IDF (Q-bridge),impact,25,0.2753
+TF-IDF (Q-bridge),initial-access,19,0.2452
+TF-IDF (Q-bridge),lateral-movement,17,0.2515
+TF-IDF (Q-bridge),persistence,65,0.221
+TF-IDF (Q-bridge),privilege-escalation,50,0.2203
+TF-IDF (Q-bridge),reconnaissance,6,0.0188
+Classifier: one-vs-rest logistic regression (Q-bridge),collection,23,0.495
+Classifier: one-vs-rest logistic regression (Q-bridge),command-and-control,20,0.453
+Classifier: one-vs-rest logistic regression (Q-bridge),credential-access,50,0.4645
+Classifier: one-vs-rest logistic regression (Q-bridge),defense-evasion,90,0.4669
+Classifier: one-vs-rest logistic regression (Q-bridge),discovery,7,0.4347
+Classifier: one-vs-rest logistic regression (Q-bridge),execution,27,0.4582
+Classifier: one-vs-rest logistic regression (Q-bridge),exfiltration,12,0.5362
+Classifier: one-vs-rest logistic regression (Q-bridge),impact,25,0.8479
+Classifier: one-vs-rest logistic regression (Q-bridge),initial-access,19,0.6145
+Classifier: one-vs-rest logistic regression (Q-bridge),lateral-movement,17,0.5919
+Classifier: one-vs-rest logistic regression (Q-bridge),persistence,65,0.5103
+Classifier: one-vs-rest logistic regression (Q-bridge),privilege-escalation,50,0.4474
+Classifier: one-vs-rest logistic regression (Q-bridge),reconnaissance,6,0.75

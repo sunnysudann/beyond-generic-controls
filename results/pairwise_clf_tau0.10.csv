@@ -1,0 +1,55 @@
+view,metric,rival,method_mean,rival_mean,diff,wins,ties,losses,p_holm
+overall,ndcg@10,Popularity,0.8039,0.68,0.124,361,32,76,7.300938323810473e-44
+overall,ndcg@10,Stacked ranker (all text signals + prior),0.8039,0.7312,0.0727,343,29,97,3.1116746121721762e-30
+overall,ndcg@10,Stacked ranker + classifiers (all signals),0.8039,0.7958,0.0081,205,102,162,0.014208415609771648
+overall,ndcg@10,Classifier: kNN label transfer (Q-bridge),0.8039,0.7752,0.0287,240,99,130,3.6539699701671244e-09
+overall,ndcg@10,Classifier: one-vs-rest logistic regression (Q-basic),0.8039,0.7505,0.0534,306,82,81,1.8178618848031386e-30
+overall,ndcg@10,Lee et al. 2026 (reproduction),0.8039,0.2785,0.5254,448,8,13,2.4400366969702068e-73
+overall,ndcg@10,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.8039,0.2229,0.581,455,8,6,5.724780005655009e-75
+overall,ndcg@10,Learned ranker (TF-IDF + prior),0.8039,0.7018,0.1021,356,28,85,1.2328735271408798e-40
+overall,ndcg@10,TF-IDF (Q-bridge),0.8039,0.3031,0.5008,452,7,10,4.838777960160892e-75
+overall,recall@20,Popularity,0.8517,0.7921,0.0595,207,228,34,5.614083776344324e-24
+overall,recall@20,Stacked ranker (all text signals + prior),0.8517,0.8058,0.0459,192,207,70,3.8258634281042524e-15
+overall,recall@20,Stacked ranker + classifiers (all signals),0.8517,0.8361,0.0156,121,276,72,0.00018039644723323852
+overall,recall@20,Classifier: kNN label transfer (Q-bridge),0.8517,0.8299,0.0218,133,289,47,1.3046412558154242e-08
+overall,recall@20,Classifier: one-vs-rest logistic regression (Q-basic),0.8517,0.8203,0.0314,143,288,38,2.5000859755386815e-14
+overall,recall@20,Lee et al. 2026 (reproduction),0.8517,0.3197,0.5319,444,19,6,5.345330785919597e-73
+overall,recall@20,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.8517,0.3335,0.5182,440,23,6,3.2950354115765468e-71
+overall,recall@20,Learned ranker (TF-IDF + prior),0.8517,0.7896,0.0621,215,197,57,1.3360523328891492e-21
+overall,recall@20,TF-IDF (Q-bridge),0.8517,0.3266,0.5251,447,17,5,1.3518162514469947e-74
+generic,ndcg@10,Popularity,0.8425,0.7175,0.125,359,28,77,5.887008572471989e-43
+generic,ndcg@10,Stacked ranker (all text signals + prior),0.8425,0.7737,0.0687,334,30,100,3.114834679419172e-27
+generic,ndcg@10,Stacked ranker + classifiers (all signals),0.8425,0.8364,0.0061,195,108,161,0.05875420138950623
+generic,ndcg@10,Classifier: kNN label transfer (Q-bridge),0.8425,0.8173,0.0252,230,101,133,3.1941378443585006e-07
+generic,ndcg@10,Classifier: one-vs-rest logistic regression (Q-basic),0.8425,0.7887,0.0538,302,80,82,2.5584762194519223e-29
+generic,ndcg@10,Lee et al. 2026 (reproduction),0.8425,0.6143,0.2282,409,5,50,3.170592647102051e-56
+generic,ndcg@10,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.8425,0.6818,0.1606,372,19,73,4.894362847814234e-43
+generic,ndcg@10,Learned ranker (TF-IDF + prior),0.8425,0.7408,0.1017,355,23,86,6.651889132304087e-39
+generic,ndcg@10,TF-IDF (Q-bridge),0.8425,0.5949,0.2476,416,6,42,1.8273641594224006e-58
+generic,recall@20,Popularity,0.9848,0.9595,0.0253,113,329,22,5.932043696993978e-14
+generic,recall@20,Stacked ranker (all text signals + prior),0.9848,0.9779,0.0069,61,376,27,0.0020127797846522357
+generic,recall@20,Stacked ranker + classifiers (all signals),0.9848,0.9828,0.002,34,406,24,0.15844116871707503
+generic,recall@20,Classifier: kNN label transfer (Q-bridge),0.9848,0.9817,0.0031,33,414,17,0.07378853288192483
+generic,recall@20,Classifier: one-vs-rest logistic regression (Q-basic),0.9848,0.9801,0.0048,40,402,22,0.06229253763954923
+generic,recall@20,Lee et al. 2026 (reproduction),0.9848,0.8993,0.0855,271,181,12,2.5344930451186027e-42
+generic,recall@20,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.9848,0.9705,0.0143,69,373,22,7.491179230043465e-06
+generic,recall@20,Learned ranker (TF-IDF + prior),0.9848,0.9641,0.0207,115,326,23,4.61011782666288e-12
+generic,recall@20,TF-IDF (Q-bridge),0.9848,0.8843,0.1006,294,163,7,9.451314479170013e-46
+specific,ndcg@10,Popularity,0.5365,0.1868,0.3497,235,34,41,4.135336830110801e-34
+specific,ndcg@10,Stacked ranker (all text signals + prior),0.5365,0.3425,0.194,191,30,89,1.2849638536119464e-14
+specific,ndcg@10,Stacked ranker + classifiers (all signals),0.5365,0.4627,0.0737,163,49,98,2.5784280227013454e-05
+specific,ndcg@10,Classifier: kNN label transfer (Q-bridge),0.5365,0.4737,0.0628,140,96,74,3.464731142147853e-06
+specific,ndcg@10,Classifier: one-vs-rest logistic regression (Q-basic),0.5365,0.3969,0.1396,174,77,59,1.229075860079583e-16
+specific,ndcg@10,Lee et al. 2026 (reproduction),0.5365,0.251,0.2855,226,27,57,2.8716669976302898e-24
+specific,ndcg@10,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.5365,0.2588,0.2777,221,33,56,2.1213760764381357e-25
+specific,ndcg@10,Learned ranker (TF-IDF + prior),0.5365,0.2938,0.2427,207,31,72,1.1832214048273537e-18
+specific,ndcg@10,TF-IDF (Q-bridge),0.5365,0.2379,0.2985,219,33,58,7.37832343062214e-24
+specific,recall@20,Popularity,0.7506,0.4857,0.2649,170,109,31,2.377633375825096e-19
+specific,recall@20,Stacked ranker (all text signals + prior),0.7506,0.6053,0.1453,138,127,45,2.9451439148715978e-08
+specific,recall@20,Stacked ranker + classifiers (all signals),0.7506,0.6901,0.0605,97,165,48,0.004113096930041639
+specific,recall@20,Classifier: kNN label transfer (Q-bridge),0.7506,0.7496,0.001,46,229,35,0.7665259289635313
+specific,recall@20,Classifier: one-vs-rest logistic regression (Q-basic),0.7506,0.6779,0.0727,82,196,32,4.993739681157365e-05
+specific,recall@20,Lee et al. 2026 (reproduction),0.7506,0.4408,0.3098,178,100,32,4.923739817696719e-21
+specific,recall@20,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.7506,0.4481,0.3025,177,105,28,1.0207020604067525e-21
+specific,recall@20,Learned ranker (TF-IDF + prior),0.7506,0.4885,0.2621,171,107,32,3.5139728409407876e-17
+specific,recall@20,TF-IDF (Q-bridge),0.7506,0.4084,0.3422,196,88,26,2.6046999831701476e-23

@@ -1,0 +1,33 @@
+method,setting,overall_ndcg10,specific_ndcg10
+linear prior mixing,0.0,0.3031,0.1963
+linear prior mixing,0.05,0.3233,0.1889
+linear prior mixing,0.1,0.3477,0.184
+linear prior mixing,0.15,0.3832,0.1752
+linear prior mixing,0.2,0.4254,0.1653
+linear prior mixing,0.25,0.4744,0.1531
+linear prior mixing,0.3,0.524,0.1399
+linear prior mixing,0.35,0.5711,0.1186
+linear prior mixing,0.4,0.6139,0.0968
+linear prior mixing,0.45,0.6514,0.07
+linear prior mixing,0.5,0.6794,0.052
+linear prior mixing,0.55,0.6966,0.0339
+linear prior mixing,0.6,0.7084,0.0162
+linear prior mixing,0.65,0.706,0.0015
+linear prior mixing,0.7,0.7,0.0006
+linear prior mixing,0.75,0.6968,0.0
+linear prior mixing,0.8,0.6934,0.0
+linear prior mixing,0.85,0.6903,0.0
+linear prior mixing,0.9,0.6841,0.0
+linear prior mixing,0.95,0.6808,0.0
+linear prior mixing,1.0,0.68,0.0
+slot reservation,0,0.7967,0.0003
+slot reservation,1,0.7265,0.0634
+slot reservation,2,0.7017,0.0878
+slot reservation,3,0.6584,0.1051
+slot reservation,4,0.6087,0.1199
+slot reservation,5,0.5468,0.1337
+slot reservation,6,0.4888,0.1424
+slot reservation,7,0.4165,0.1576
+slot reservation,8,0.3451,0.1705
+slot reservation,9,0.2762,0.1767
+slot reservation,10,0.2762,0.1767
