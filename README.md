@@ -7,7 +7,12 @@ Code and results for the paper:
 
 **Task.** Given a MITRE ATT&CK technique, rank the 300 NIST SP 800-53 Rev. 5 base controls so that the controls experts mapped to it come first. The expert answers are the [CTID NIST 800-53 to ATT&CK mappings](https://center-for-threat-informed-defense.github.io/mappings-explorer/) for ATT&CK v16.1.
 
-**Main finding.** A few controls are mapped to most techniques (SI-4 to 80% of them). A ranking that ignores the technique and lists controls by how often they are mapped scores nDCG@10 = 0.680, above recent text-based methods. We therefore evaluate *generic* and *technique-specific* controls as two separate lists, and propose a stacked ranker that combines text signals with a popularity prior.
+**Main findings.**
+
+1. A few controls are mapped to most techniques (SI-4 to 80% of them). A ranking that ignores the technique and lists controls by how often they are mapped scores nDCG@10 = 0.680, above every text-matching method, including recent published ones.
+2. We therefore evaluate *generic* and *technique-specific* controls as two separate lists. On the specific list, popularity drops to 0.187.
+3. Simple supervised classifiers trained on earlier mappings beat every text-matching system in all three views. One-vs-rest logistic regression on TF-IDF of the technique text reaches 0.536 on the specific list, against 0.342 for the best text-matching system (our stacked ranker). Adding text-matching scores to it does not help.
+4. Mitigation text helps every system, and part of its value may come from how the expert labels were made.
 
 ## Main results (τ = 10%, nDCG@10)
 
@@ -17,9 +22,12 @@ Code and results for the paper:
 | TF-IDF (query + mitigations) | 0.303 | 0.595 | 0.238 | 0.408 |
 | Lee et al. 2026 (our reproduction) | 0.279 | 0.614 | 0.251 | 0.441 |
 | SMSI-style fine-tuned bi-encoder | 0.223 | 0.682 | 0.259 | 0.448 |
-| **Stacked ranker (ours)** | **0.731** | **0.774** | **0.342** | **0.605** |
+| Stacked ranker (text signals + prior) | 0.731 | 0.774 | 0.342 | 0.605 |
+| kNN label transfer (Q-bridge) | 0.775 | 0.817 | 0.474 | 0.750 |
+| **One-vs-rest logistic regression (Q-bridge)** | **0.804** | **0.842** | **0.536** | **0.751** |
+| Stacked ranker + classifiers | 0.796 | 0.836 | 0.463 | 0.690 |
 
-All results, including every system, the ablations, four thresholds, per-tactic scores, paired tests and the error analysis, are in [`results/`](results/).
+All results, including every system, the ablations, four thresholds, per-tactic scores, paired tests and the error analyses, are in [`results/`](results/).
 
 ## Repository layout
 
@@ -35,10 +43,13 @@ All results, including every system, the ablations, four thresholds, per-tactic 
 | `run_classical.py` | Scores the classical systems (CPU, about a minute) |
 | `run_neural.py` | Scores the neural systems (GPU; `--tiny` tests the code on CPU) |
 | `run_stacking.py` | Stacked rankers, ablations and the lean stack |
+| `run_extra.py` | Supervised classifiers (one-vs-rest logistic regression, kNN label transfer) and the stack without mitigation text |
+| `stack_plus.py` | Stacked ranker over all text signals plus both classifiers |
+| `mix_test.py` | Mixes of the classifier with single text scores |
 | `evaluate_all.py` | Main table for one threshold τ |
 | `run_analyses.py` | Trade-off curve, threshold sensitivity, per-tactic results |
 | `compare_pairs.py` | Paired tests of one method against its rivals |
-| `error_analysis.py` | Error analysis of the stacked ranker |
+| `error_analysis.py` | Error analysis of one system on the specific list (default: the stacked ranker) |
 | `colab_run_all.ipynb` | Runs everything on Google Colab (T4 GPU) |
 | `results/` | All result tables reported in the paper |
 
@@ -51,15 +62,26 @@ bash download_data.sh
 python run_classical.py
 python run_neural.py              # needs a GPU, about 1-2 hours on a Colab T4
 python run_stacking.py
+python run_extra.py
+python stack_plus.py
+python mix_test.py
 for t in 0.05 0.10 0.15 0.20; do python evaluate_all.py --tau $t; done
 python run_analyses.py --ranker "Stacked ranker (all text signals + prior)" --tag _stack
 python compare_pairs.py --tag _stack
+CLF="Classifier: one-vs-rest logistic regression (Q-bridge)"
+python run_analyses.py --ranker "$CLF" --tag _clf
+python compare_pairs.py --method "$CLF" --tag _clf --rivals "Popularity" \
+  "Stacked ranker (all text signals + prior)" "Stacked ranker + classifiers (all signals)" \
+  "Classifier: kNN label transfer (Q-bridge)" "Classifier: one-vs-rest logistic regression (Q-basic)" \
+  "Lee et al. 2026 (reproduction)" "Fine-tuned bi-encoder ATTACK-BERT (SMSI-style)" \
+  "Learned ranker (TF-IDF + prior)" "TF-IDF (Q-bridge)"
 python error_analysis.py
+python error_analysis.py "$CLF" results/error_analysis_classifier.md
 ```
 
 Each script writes per-system scores to `scores/` or tables to `results/`. Systems already in `scores/` are skipped, so a run can be resumed.
 
-**Without a GPU.** The classical systems run on a CPU in about a minute. The neural systems need a GPU; the free Colab T4 is enough, and `colab_run_all.ipynb` runs the whole pipeline there.
+**Without a GPU.** The classical systems run on a CPU in about a minute. The neural systems need a GPU; the free Colab T4 is enough, and `colab_run_all.ipynb` runs the neural part there. The classifiers (`run_extra.py`) and every later step run on a CPU in a few minutes.
 
 ## Protocol
 
@@ -68,7 +90,8 @@ Each script writes per-system scores to `scores/` or tables to `results/`. Syste
 - **Generic and specific:** a control is generic if experts mapped it to at least τ of all techniques (τ = 10%; also 5%, 15% and 20%).
 - **Three views:** overall (full ranking vs all answers), generic list, specific list.
 - **Stacked ranker:** logistic regression over each signal's min-max score and 1/(1 + rank), the prior and prior × TF-IDF. It is trained on each fold's validation techniques, whose scores are out-of-sample for every fine-tuned model.
-- **Main method:** the full stack was fixed in advance. The lean stack was chosen after the ablation and is reported as a secondary result.
+- **Classifiers:** trained on each fold's training techniques. C (0.1 to 10000) and k (1 to 160) are chosen on the fold's validation techniques by the mean of overall and specific nDCG@10.
+- **Stack:** the full stack was fixed in advance. The lean stack was chosen after the ablation and is reported as a secondary result.
 - **Significance:** two-sided Wilcoxon signed-rank test on per-technique scores, Holm-corrected.
 
 ## Data and licences

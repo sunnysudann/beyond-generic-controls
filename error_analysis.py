@@ -23,7 +23,9 @@ from ctrlmap.runner import load_scores
 from ctrlmap.two_list import qrel_views, two_list_runs
 
 TAU = 0.10
-STACK = "Stacked ranker (all text signals + prior)"
+import sys
+STACK = sys.argv[1] if len(sys.argv) > 1 else "Stacked ranker (all text signals + prior)"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "results/error_analysis.md"
 ds = load_dataset("data/enterprise-attack-16.1.json", "data/NIST_SP-800-53_rev5_catalog.json",
                   "data/nist_800_53-rev5_attack-16.1-enterprise.json")
 folds = list(ds.grouped_folds(5, 0.2, 13))
@@ -165,5 +167,5 @@ for t, c in examples:
     rel = sorted(x for x in fam_map[ds.techniques[t]["parent"]] if x != t and c in ds.qrels[x])
     out.append(f"| {t} {ds.techniques[t]['name']} | {c} {title[c]} | {', '.join(rel[:4])} |")
 
-open("results/error_analysis.md", "w").write("\n".join(out) + "\n")
+open(OUT, "w").write("\n".join(out) + "\n")
 print("\n".join(out))
