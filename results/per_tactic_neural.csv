@@ -1,0 +1,40 @@
+system,tactic,n,specific_ndcg10
+Popularity,collection,23,0.2322
+Popularity,command-and-control,20,0.2232
+Popularity,credential-access,50,0.1607
+Popularity,defense-evasion,90,0.1745
+Popularity,discovery,7,0.0454
+Popularity,execution,27,0.2817
+Popularity,exfiltration,12,0.1396
+Popularity,impact,25,0.2492
+Popularity,initial-access,19,0.1214
+Popularity,lateral-movement,17,0.2018
+Popularity,persistence,65,0.1851
+Popularity,privilege-escalation,50,0.2199
+Popularity,reconnaissance,6,0.086
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),collection,23,0.1351
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),command-and-control,20,0.1206
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),credential-access,50,0.1296
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),defense-evasion,90,0.1427
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),discovery,7,0.0306
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),execution,27,0.1214
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),exfiltration,12,0.1943
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),impact,25,0.1475
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),initial-access,19,0.1402
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),lateral-movement,17,0.1368
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),persistence,65,0.1336
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),privilege-escalation,50,0.1124
+Cross-encoder BGE-reranker-base zero-shot (Q-bridge),reconnaissance,6,0.1587
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),collection,23,0.2163
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),command-and-control,20,0.0558
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),credential-access,50,0.2416
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),defense-evasion,90,0.2759
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),discovery,7,0.1089
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),execution,27,0.2824
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),exfiltration,12,0.272
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),impact,25,0.2932
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),initial-access,19,0.2067
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),lateral-movement,17,0.2071
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),persistence,65,0.2282
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),privilege-escalation,50,0.292
+Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),reconnaissance,6,0.1855

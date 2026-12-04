@@ -1,0 +1,16 @@
+{
+ "TF-IDF (Q-bridge) + prior mix [balanced]": [
+  0.15,
+  0.15,
+  0.1,
+  0.15,
+  0.3
+ ],
+ "TF-IDF (Q-bridge) + prior mix [overall]": [
+  0.65,
+  0.6,
+  0.6,
+  0.65,
+  0.65
+ ]
+}

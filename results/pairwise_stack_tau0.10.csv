@@ -1,0 +1,61 @@
+view,metric,rival,method_mean,rival_mean,diff,wins,ties,losses,p_holm
+overall,ndcg@10,Popularity,0.7312,0.68,0.0513,300,23,146,3.9164249253933345e-15
+overall,ndcg@10,Learned ranker (TF-IDF + prior),0.7312,0.7018,0.0294,276,38,155,3.418642091410172e-11
+overall,ndcg@10,Stacked ranker lean (TF-IDF + fine-tuned bi-encoder + mitigation chain + prior),0.7312,0.7364,-0.0052,156,133,180,0.0684210034981934
+overall,ndcg@10,Lee et al. 2026 (reproduction),0.7312,0.2785,0.4527,439,12,18,2.6284097527815572e-73
+overall,ndcg@10,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.7312,0.2229,0.5083,449,8,12,5.517031727221773e-75
+overall,ndcg@10,Cross-encoder fine-tuned + prior mix (Q-bridge),0.7312,0.6849,0.0463,308,27,134,4.948157893706086e-18
+overall,ndcg@10,Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),0.7312,0.6844,0.0468,302,32,135,3.702333879130348e-20
+overall,ndcg@10,Cross-encoder fine-tuned (Q-bridge),0.7312,0.5949,0.1363,376,10,83,2.513332264985018e-47
+overall,ndcg@10,Hybrid RRF BM25+TF-IDF+Dense (Q-bridge),0.7312,0.3414,0.3898,441,9,19,1.055805614522351e-73
+overall,ndcg@10,TF-IDF (Q-bridge),0.7312,0.3031,0.4281,447,10,12,5.516751225309187e-75
+overall,recall@20,Popularity,0.8058,0.7921,0.0136,148,236,85,0.0030298429723388705
+overall,recall@20,Learned ranker (TF-IDF + prior),0.8058,0.7896,0.0162,122,283,64,4.05149580128852e-05
+overall,recall@20,Stacked ranker lean (TF-IDF + fine-tuned bi-encoder + mitigation chain + prior),0.8058,0.8024,0.0034,56,371,42,0.10993464636046744
+overall,recall@20,Lee et al. 2026 (reproduction),0.8058,0.3197,0.486,444,23,2,1.213377883666061e-72
+overall,recall@20,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.8058,0.3335,0.4723,434,30,5,3.568722636842282e-70
+overall,recall@20,Cross-encoder fine-tuned + prior mix (Q-bridge),0.8058,0.7964,0.0094,118,267,84,0.006639187716438035
+overall,recall@20,Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),0.8058,0.7953,0.0104,116,279,74,0.006639187716438035
+overall,recall@20,Cross-encoder fine-tuned (Q-bridge),0.8058,0.5466,0.2592,402,52,15,8.285450150936215e-64
+overall,recall@20,Hybrid RRF BM25+TF-IDF+Dense (Q-bridge),0.8058,0.3587,0.4471,446,20,3,7.057423262600788e-74
+overall,recall@20,TF-IDF (Q-bridge),0.8058,0.3266,0.4792,449,19,1,2.17281097190506e-74
+generic,ndcg@10,Popularity,0.7737,0.7175,0.0563,303,19,142,5.62969163362332e-16
+generic,ndcg@10,Learned ranker (TF-IDF + prior),0.7737,0.7408,0.0329,279,37,148,7.318443789668959e-13
+generic,ndcg@10,Stacked ranker lean (TF-IDF + fine-tuned bi-encoder + mitigation chain + prior),0.7737,0.7793,-0.0056,156,126,182,0.07151393939346248
+generic,ndcg@10,Lee et al. 2026 (reproduction),0.7737,0.6143,0.1594,382,5,77,4.527432397743485e-42
+generic,ndcg@10,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.7737,0.6818,0.0919,309,15,140,1.0983432059606946e-17
+generic,ndcg@10,Cross-encoder fine-tuned + prior mix (Q-bridge),0.7737,0.7221,0.0516,316,23,125,4.9478881313295566e-20
+generic,ndcg@10,Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),0.7737,0.7215,0.0522,306,29,129,1.0993193514182943e-21
+generic,ndcg@10,Cross-encoder fine-tuned (Q-bridge),0.7737,0.6376,0.1362,366,9,89,1.7688232021661485e-44
+generic,ndcg@10,Hybrid RRF BM25+TF-IDF+Dense (Q-bridge),0.7737,0.5894,0.1844,400,8,56,1.828805266093973e-51
+generic,ndcg@10,TF-IDF (Q-bridge),0.7737,0.5949,0.1788,393,8,63,3.012661371845916e-48
+generic,recall@20,Popularity,0.9779,0.9595,0.0184,101,329,34,2.723338474796889e-06
+generic,recall@20,Learned ranker (TF-IDF + prior),0.9779,0.9641,0.0138,72,380,12,2.473866630097234e-09
+generic,recall@20,Stacked ranker lean (TF-IDF + fine-tuned bi-encoder + mitigation chain + prior),0.9779,0.9784,-0.0005,12,433,19,0.5042876535158324
+generic,recall@20,Lee et al. 2026 (reproduction),0.9779,0.8993,0.0785,259,192,13,3.922678572290185e-39
+generic,recall@20,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.9779,0.9705,0.0074,65,352,47,0.3696977976413798
+generic,recall@20,Cross-encoder fine-tuned + prior mix (Q-bridge),0.9779,0.9616,0.0163,77,375,12,8.289427197531618e-10
+generic,recall@20,Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),0.9779,0.9625,0.0154,72,381,11,9.96185419918892e-10
+generic,recall@20,Cross-encoder fine-tuned (Q-bridge),0.9779,0.8827,0.0952,278,177,9,5.493302334269004e-44
+generic,recall@20,Hybrid RRF BM25+TF-IDF+Dense (Q-bridge),0.9779,0.8827,0.0952,278,177,9,5.493302334269004e-44
+generic,recall@20,TF-IDF (Q-bridge),0.9779,0.8843,0.0936,284,168,12,1.3244905417451858e-42
+specific,ndcg@10,Popularity,0.3425,0.1868,0.1556,184,36,90,8.32011162043902e-11
+specific,ndcg@10,Learned ranker (TF-IDF + prior),0.3425,0.2938,0.0487,138,87,85,9.101579888860972e-05
+specific,ndcg@10,Stacked ranker lean (TF-IDF + fine-tuned bi-encoder + mitigation chain + prior),0.3425,0.349,-0.0065,89,129,92,0.17494039002980843
+specific,ndcg@10,Lee et al. 2026 (reproduction),0.3425,0.251,0.0914,153,89,68,1.9999130925136172e-11
+specific,ndcg@10,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.3425,0.2588,0.0837,155,94,61,2.8671268627916534e-09
+specific,ndcg@10,Cross-encoder fine-tuned + prior mix (Q-bridge),0.3425,0.2461,0.0963,166,50,94,1.2273640872891103e-06
+specific,ndcg@10,Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),0.3425,0.2452,0.0973,177,55,78,1.9107913136396084e-08
+specific,ndcg@10,Cross-encoder fine-tuned (Q-bridge),0.3425,0.2411,0.1014,173,51,86,3.2163912272534587e-07
+specific,ndcg@10,Hybrid RRF BM25+TF-IDF+Dense (Q-bridge),0.3425,0.2437,0.0987,158,103,49,1.1946124718844061e-15
+specific,ndcg@10,TF-IDF (Q-bridge),0.3425,0.2379,0.1045,157,88,65,6.465218975924044e-14
+specific,recall@20,Popularity,0.6053,0.4857,0.1196,123,107,80,2.2523777234169848e-05
+specific,recall@20,Learned ranker (TF-IDF + prior),0.6053,0.4885,0.1168,110,178,22,9.372515741469616e-10
+specific,recall@20,Stacked ranker lean (TF-IDF + fine-tuned bi-encoder + mitigation chain + prior),0.6053,0.6183,-0.013,23,256,31,0.2515603318947416
+specific,recall@20,Lee et al. 2026 (reproduction),0.6053,0.4408,0.1645,122,166,22,1.656633229759491e-14
+specific,recall@20,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.6053,0.4481,0.1572,121,160,29,5.384996120417434e-13
+specific,recall@20,Cross-encoder fine-tuned + prior mix (Q-bridge),0.6053,0.5258,0.0795,83,178,49,0.0003622071423699211
+specific,recall@20,Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),0.6053,0.5029,0.1025,98,180,32,7.577758314730028e-08
+specific,recall@20,Cross-encoder fine-tuned (Q-bridge),0.6053,0.4794,0.1259,108,178,24,1.0954007129435193e-09
+specific,recall@20,Hybrid RRF BM25+TF-IDF+Dense (Q-bridge),0.6053,0.4265,0.1789,131,169,10,8.21996390842401e-18
+specific,recall@20,TF-IDF (Q-bridge),0.6053,0.4084,0.1969,144,156,10,1.39764615837789e-19

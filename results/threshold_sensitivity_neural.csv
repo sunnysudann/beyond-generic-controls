@@ -1,0 +1,13 @@
+tau,system,generic_ndcg10,specific_ndcg10,specific_p
+0.05,Popularity,0.7019,0.1103,nan
+0.05,Cross-encoder BGE-reranker-base zero-shot (Q-bridge),0.4044,0.1133,0.6363956868206777
+0.05,Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),0.7062,0.1664,0.008208537579627726
+0.1,Popularity,0.7175,0.1868,nan
+0.1,Cross-encoder BGE-reranker-base zero-shot (Q-bridge),0.5352,0.1391,0.004637302727961213
+0.1,Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),0.7215,0.2452,0.00012075221605233322
+0.15,Popularity,0.7215,0.1694,nan
+0.15,Cross-encoder BGE-reranker-base zero-shot (Q-bridge),0.5893,0.1299,0.00128621715343423
+0.15,Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),0.7256,0.2438,6.0200232567676976e-09
+0.2,Popularity,0.7383,0.264,nan
+0.2,Cross-encoder BGE-reranker-base zero-shot (Q-bridge),0.6124,0.135,3.505964543102272e-13
+0.2,Learned ranker (Cross-encoder zero-shot + prior) (Q-bridge),0.7432,0.3371,1.1706061957374802e-12
