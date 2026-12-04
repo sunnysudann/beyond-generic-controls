@@ -59,7 +59,7 @@ python error_analysis.py
 
 Each script writes per-system scores to `scores/` or tables to `results/`. Systems already in `scores/` are skipped, so a run can be resumed.
 
-**Without a GPU.** The score files from our own run are attached to the [v1.0 release](../../releases) as `scores.zip`. Unzip it into `scores/` and run every step after `run_neural.py`. Re-running `run_stacking.py` on these files reproduces our stacked and ablation scores exactly.
+**Without a GPU.** The classical systems run on a CPU in about a minute. The neural systems need a GPU; the free Colab T4 is enough, and `colab_run_all.ipynb` runs the whole pipeline there.
 
 ## Protocol
 
