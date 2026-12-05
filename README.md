@@ -12,7 +12,7 @@ Code and results for the paper:
 1. A few controls are mapped to most techniques (SI-4 to 80% of them). A ranking that ignores the technique and lists controls by how often they are mapped scores nDCG@10 = 0.680, above every text-matching method without a prior, including recent published ones.
 2. We therefore evaluate *generic* and *technique-specific* controls as two separate lists. On the specific list, popularity drops to 0.187.
 3. A **mitigation lookup**, which reads no text and ranks controls by how often they were mapped to training techniques that share the same ATT&CK mitigations, beats every text-matching system (0.573 against 0.342 on the specific list). The experts built the mapping with mitigations as a guide.
-4. A text classifier trained on earlier mappings is about as good as the lookup (0.536), and combining the two gives the best score (0.595). Without any mitigation information, the text classifier still beats text matching (0.397 against 0.242).
+4. A text classifier trained on earlier mappings is about as good as the lookup (0.536), and combining the two gives a small further gain (0.595). A classifier that reads only mitigation text does as well as one that also reads the attack description (0.534). Without any mitigation information, the text classifier still beats text matching (0.397 against 0.242).
 
 ## Main results (τ = 10%, nDCG@10)
 
@@ -49,6 +49,7 @@ All results, including every system, the ablations, four thresholds, per-tactic 
 | `mix_test.py` | Mixes of the classifier with single text scores |
 | `run_lookup.py` | Mitigation lookup, classifier on mitigation IDs, and lookup + text classifier |
 | `robustness.py` | Bootstrap intervals, training-only generic labels, four more fold seeds |
+| `review_checks.py` | Classifier on mitigation text, results by mitigation support, stack trained on all training techniques, propensity-scored nDCG |
 | `evaluate_all.py` | Main table for one threshold τ |
 | `run_analyses.py` | Trade-off curve, threshold sensitivity, per-tactic results |
 | `compare_pairs.py` | Paired tests of one method against its rivals |
@@ -94,6 +95,7 @@ python compare_pairs.py --method "Classifier: one-vs-rest logistic regression (Q
 python error_analysis.py "$BEST" results/error_analysis_best.md
 python error_analysis.py "Mitigation lookup" results/error_analysis_lookup.md
 python robustness.py
+python review_checks.py
 ```
 
 Each script writes per-system scores to `scores/` or tables to `results/`. Systems already in `scores/` are skipped, so a run can be resumed.
