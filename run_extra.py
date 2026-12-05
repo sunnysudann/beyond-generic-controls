@@ -10,7 +10,7 @@
    mitigation chain, no bi-encoder trained on Q-bridge queries).
 
 Usage:  python run_extra.py
-Writes: scores/<system>.pkl
+Writes: scores/<system>.pkl, results/classifier_tuning.csv
 """
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -48,6 +48,7 @@ def to_scores(mat, tids):
     return {t: {c: float(v) for c, v in zip(cids, row)} for t, row in zip(tids, mat)}
 
 
+tuning = []
 for bridge in (False, True):
     q = "Q-bridge" if bridge else "Q-basic"
     lr_out, knn_out = {}, {}
@@ -75,6 +76,7 @@ for bridge in (False, True):
                    key=lambda r: val_score(to_scores(r[1], val), train, val))
         lr_out[i] = {"val": to_scores(best[1], val), "test": to_scores(best[2], test)}
         print(f"{q} fold {i}: OvR LR C={best[0]}")
+        tuning.append({"query": q, "fold": i, "system": "one-vs-rest LR", "parameter": "C", "value": best[0]})
 
         # --- kNN label transfer
         S_va = (normalize(Xva) @ normalize(Xtr).T).toarray()
@@ -88,8 +90,13 @@ for bridge in (False, True):
         bk = max((1, 3, 5, 10, 20, 40, 80, 160), key=lambda k: val_score(to_scores(knn(S_va, k), val), train, val))
         knn_out[i] = {"val": to_scores(knn(S_va, bk), val), "test": to_scores(knn(S_te, bk), test)}
         print(f"{q} fold {i}: kNN k={bk}")
+        tuning.append({"query": q, "fold": i, "system": "kNN label transfer", "parameter": "k", "value": bk})
     save_scores(f"scores/Classifier: one-vs-rest logistic regression ({q}).pkl", lr_out)
     save_scores(f"scores/Classifier: kNN label transfer ({q}).pkl", knn_out)
+
+import csv
+with open("results/classifier_tuning.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(tuning[0])); w.writeheader(); w.writerows(tuning)
 
 # --- 2. stacked ranker with no mitigation text anywhere
 cache = {}

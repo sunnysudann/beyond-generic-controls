@@ -9,10 +9,10 @@ Code and results for the paper:
 
 **Main findings.**
 
-1. A few controls are mapped to most techniques (SI-4 to 80% of them). A ranking that ignores the technique and lists controls by how often they are mapped scores nDCG@10 = 0.680, above every text-matching method, including recent published ones.
+1. A few controls are mapped to most techniques (SI-4 to 80% of them). A ranking that ignores the technique and lists controls by how often they are mapped scores nDCG@10 = 0.680, above every text-matching method without a prior, including recent published ones.
 2. We therefore evaluate *generic* and *technique-specific* controls as two separate lists. On the specific list, popularity drops to 0.187.
-3. Simple supervised classifiers trained on earlier mappings beat every text-matching system in all three views. One-vs-rest logistic regression on TF-IDF of the technique text reaches 0.536 on the specific list, against 0.342 for the best text-matching system (our stacked ranker). Adding text-matching scores to it does not help.
-4. Mitigation text helps every system, and part of its value may come from how the expert labels were made.
+3. A **mitigation lookup**, which reads no text and ranks controls by how often they were mapped to training techniques that share the same ATT&CK mitigations, beats every text-matching system (0.573 against 0.342 on the specific list). The experts built the mapping with mitigations as a guide.
+4. A text classifier trained on earlier mappings is about as good as the lookup (0.536), and combining the two gives the best score (0.595). Without any mitigation information, the text classifier still beats text matching (0.397 against 0.242).
 
 ## Main results (τ = 10%, nDCG@10)
 
@@ -23,11 +23,12 @@ Code and results for the paper:
 | Lee et al. 2026 (our reproduction) | 0.279 | 0.614 | 0.251 | 0.441 |
 | SMSI-style fine-tuned bi-encoder | 0.223 | 0.682 | 0.259 | 0.448 |
 | Stacked ranker (text signals + prior) | 0.731 | 0.774 | 0.342 | 0.605 |
-| kNN label transfer (Q-bridge) | 0.775 | 0.817 | 0.474 | 0.750 |
-| **One-vs-rest logistic regression (Q-bridge)** | **0.804** | **0.842** | **0.536** | **0.751** |
-| Stacked ranker + classifiers | 0.796 | 0.836 | 0.463 | 0.690 |
+| One-vs-rest logistic regression (Q-bridge text) | 0.804 | 0.842 | 0.536 | 0.751 |
+| Classifier on mitigation IDs (no text) | **0.822** | **0.863** | 0.542 | 0.773 |
+| Mitigation lookup (no text, nothing tuned) | 0.808 | 0.845 | 0.573 | 0.776 |
+| **Mitigation lookup + text classifier** | 0.818 | 0.857 | **0.595** | **0.800** |
 
-All results, including every system, the ablations, four thresholds, per-tactic scores, paired tests and the error analyses, are in [`results/`](results/).
+All results, including every system, the ablations, four thresholds, per-tactic scores, paired tests, bootstrap intervals, other fold seeds and the error analyses, are in [`results/`](results/).
 
 ## Repository layout
 
@@ -46,6 +47,8 @@ All results, including every system, the ablations, four thresholds, per-tactic 
 | `run_extra.py` | Supervised classifiers (one-vs-rest logistic regression, kNN label transfer) and the stack without mitigation text |
 | `stack_plus.py` | Stacked ranker over all text signals plus both classifiers |
 | `mix_test.py` | Mixes of the classifier with single text scores |
+| `run_lookup.py` | Mitigation lookup, classifier on mitigation IDs, and lookup + text classifier |
+| `robustness.py` | Bootstrap intervals, training-only generic labels, four more fold seeds |
 | `evaluate_all.py` | Main table for one threshold τ |
 | `run_analyses.py` | Trade-off curve, threshold sensitivity, per-tactic results |
 | `compare_pairs.py` | Paired tests of one method against its rivals |
@@ -65,6 +68,7 @@ python run_stacking.py
 python run_extra.py
 python stack_plus.py
 python mix_test.py
+python run_lookup.py
 for t in 0.05 0.10 0.15 0.20; do python evaluate_all.py --tau $t; done
 python run_analyses.py --ranker "Stacked ranker (all text signals + prior)" --tag _stack
 python compare_pairs.py --tag _stack
@@ -77,11 +81,24 @@ python compare_pairs.py --method "$CLF" --tag _clf --rivals "Popularity" \
   "Learned ranker (TF-IDF + prior)" "TF-IDF (Q-bridge)"
 python error_analysis.py
 python error_analysis.py "$CLF" results/error_analysis_classifier.md
+BEST="Mitigation lookup + classifier (tuned mix)"
+python run_analyses.py --text "Mitigation lookup" --ranker "$BEST" --tag _best
+python compare_pairs.py --method "$BEST" --tag _best --rivals "Mitigation lookup" \
+  "Classifier: one-vs-rest logistic regression (mitigation IDs)" "$CLF" \
+  "Classifier: one-vs-rest logistic regression (Q-basic)" "Stacked ranker (all text signals + prior)" \
+  "Lee et al. 2026 (reproduction)" "Fine-tuned bi-encoder ATTACK-BERT (SMSI-style)" "TF-IDF (Q-bridge)" "Popularity"
+python compare_pairs.py --method "Mitigation lookup" --tag _lookup --rivals "$CLF" \
+  "Classifier: one-vs-rest logistic regression (mitigation IDs)" "Stacked ranker (all text signals + prior)" "Popularity"
+python compare_pairs.py --method "Classifier: one-vs-rest logistic regression (Q-basic)" --tag _qbasic --rivals \
+  "Stacked ranker without mitigation text (Q-basic signals + prior)" "Popularity" "TF-IDF (Q-basic)"
+python error_analysis.py "$BEST" results/error_analysis_best.md
+python error_analysis.py "Mitigation lookup" results/error_analysis_lookup.md
+python robustness.py
 ```
 
 Each script writes per-system scores to `scores/` or tables to `results/`. Systems already in `scores/` are skipped, so a run can be resumed.
 
-**Without a GPU.** The classical systems run on a CPU in about a minute. The neural systems need a GPU; the free Colab T4 is enough, and `colab_run_all.ipynb` runs the neural part there. The classifiers (`run_extra.py`) and every later step run on a CPU in a few minutes.
+**Without a GPU.** The classical systems run on a CPU in about a minute. The neural systems need a GPU; the free Colab T4 is enough, and `colab_run_all.ipynb` runs the neural part there. The classifiers, the lookup and every later step run on a CPU; `robustness.py` takes about 15 minutes.
 
 ## Protocol
 
@@ -91,6 +108,7 @@ Each script writes per-system scores to `scores/` or tables to `results/`. Syste
 - **Three views:** overall (full ranking vs all answers), generic list, specific list.
 - **Stacked ranker:** logistic regression over each signal's min-max score and 1/(1 + rank), the prior and prior × TF-IDF. It is trained on each fold's validation techniques, whose scores are out-of-sample for every fine-tuned model.
 - **Classifiers:** trained on each fold's training techniques. C (0.1 to 10000) and k (1 to 160) are chosen on the fold's validation techniques by the mean of overall and specific nDCG@10.
+- **Mitigation lookup:** counts from training techniques only; a test technique's own mitigation list (part of ATT&CK) is used, never its expert controls. The lookup + text classifier weight is chosen per fold on validation techniques.
 - **Stack:** the full stack was fixed in advance. The lean stack was chosen after the ablation and is reported as a secondary result.
 - **Significance:** two-sided Wilcoxon signed-rank test on per-technique scores, Holm-corrected.
 
