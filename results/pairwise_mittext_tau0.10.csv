@@ -1,0 +1,19 @@
+view,metric,rival,method_mean,rival_mean,diff,wins,ties,losses,p_holm
+overall,ndcg@10,Classifier: one-vs-rest logistic regression (Q-bridge),0.8223,0.8039,0.0184,213,115,141,0.00021666987675876578
+overall,ndcg@10,Mitigation lookup,0.8223,0.8082,0.014,212,104,153,0.018997902743424586
+overall,ndcg@10,Classifier: one-vs-rest logistic regression (mitigation IDs),0.8223,0.822,0.0003,166,110,193,0.7695295002515956
+overall,recall@20,Classifier: one-vs-rest logistic regression (Q-bridge),0.852,0.8517,0.0004,89,302,78,0.9655802523502682
+overall,recall@20,Mitigation lookup,0.852,0.8451,0.0069,95,291,83,0.20583432985922556
+overall,recall@20,Classifier: one-vs-rest logistic regression (mitigation IDs),0.852,0.8585,-0.0065,87,271,111,0.4965130998439269
+generic,ndcg@10,Classifier: one-vs-rest logistic regression (Q-bridge),0.8605,0.8425,0.018,207,115,142,0.0003155799921961632
+generic,ndcg@10,Mitigation lookup,0.8605,0.8446,0.0159,210,104,150,0.0019038432104676326
+generic,ndcg@10,Classifier: one-vs-rest logistic regression (mitigation IDs),0.8605,0.8631,-0.0026,155,124,185,0.6371571796613207
+generic,recall@20,Classifier: one-vs-rest logistic regression (Q-bridge),0.9811,0.9848,-0.0037,21,409,34,0.21627039813283822
+generic,recall@20,Mitigation lookup,0.9811,0.9801,0.0011,37,397,30,1.0
+generic,recall@20,Classifier: one-vs-rest logistic regression (mitigation IDs),0.9811,0.9809,0.0003,32,400,32,1.0
+specific,ndcg@10,Classifier: one-vs-rest logistic regression (Q-bridge),0.5337,0.5365,-0.0028,115,92,103,1.0
+specific,ndcg@10,Mitigation lookup,0.5337,0.5725,-0.0388,94,86,130,0.033626822120035545
+specific,ndcg@10,Classifier: one-vs-rest logistic regression (mitigation IDs),0.5337,0.5425,-0.0087,125,76,109,1.0
+specific,recall@20,Classifier: one-vs-rest logistic regression (Q-bridge),0.7754,0.7506,0.0248,54,220,36,0.5770708798242563
+specific,recall@20,Mitigation lookup,0.7754,0.7764,-0.001,37,229,44,1.0
+specific,recall@20,Classifier: one-vs-rest logistic regression (mitigation IDs),0.7754,0.7726,0.0028,47,211,52,1.0

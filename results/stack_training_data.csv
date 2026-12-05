@@ -1,0 +1,3 @@
+trained_on,overall_ndcg10,specific_ndcg10,specific_recall20,p_vs_validation_only
+validation only,0.7093,0.277,0.4857,
+all training techniques,0.7053,0.2729,0.4745,0.3574746479544383

@@ -1,0 +1,10 @@
+system,psndcg10,p_holm_vs_lookup_plus_text
+Popularity,0.4829,3.257608003384303e-56
+TF-IDF,0.2607,2.2840499182372406e-65
+Lee et al. (reproduction),0.2508,3.0149386187454113e-64
+SMSI-style bi-encoder,0.216,1.2603680533753866e-67
+Stacked ranker,0.5332,4.242110689114994e-35
+Text classifier (Q-bridge),0.5979,0.9253765512486649
+Classifier on mitigation IDs,0.623,7.69956328797948e-08
+Mitigation lookup,0.5974,0.0628002448206293
+Lookup + text classifier,0.605,
