@@ -1,0 +1,21 @@
+seed,system,specific_ndcg10
+1,Popularity,0.1895
+1,Mitigation lookup,0.5585
+1,Classifier (Q-basic),0.4212
+1,Classifier (Q-bridge),0.5191
+1,Lookup + classifier,0.5524
+2,Popularity,0.1787
+2,Mitigation lookup,0.5362
+2,Classifier (Q-basic),0.3994
+2,Classifier (Q-bridge),0.5054
+2,Lookup + classifier,0.5429
+3,Popularity,0.1784
+3,Mitigation lookup,0.5526
+3,Classifier (Q-basic),0.3944
+3,Classifier (Q-bridge),0.5195
+3,Lookup + classifier,0.5942
+4,Popularity,0.1825
+4,Mitigation lookup,0.5367
+4,Classifier (Q-basic),0.4129
+4,Classifier (Q-bridge),0.5268
+4,Lookup + classifier,0.566

@@ -1,0 +1,21 @@
+query,fold,system,parameter,value
+Q-basic,0,one-vs-rest LR,C,100.0
+Q-basic,0,kNN label transfer,k,40
+Q-basic,1,one-vs-rest LR,C,100.0
+Q-basic,1,kNN label transfer,k,10
+Q-basic,2,one-vs-rest LR,C,100.0
+Q-basic,2,kNN label transfer,k,20
+Q-basic,3,one-vs-rest LR,C,1000.0
+Q-basic,3,kNN label transfer,k,20
+Q-basic,4,one-vs-rest LR,C,1.0
+Q-basic,4,kNN label transfer,k,80
+Q-bridge,0,one-vs-rest LR,C,1000.0
+Q-bridge,0,kNN label transfer,k,40
+Q-bridge,1,one-vs-rest LR,C,1000.0
+Q-bridge,1,kNN label transfer,k,40
+Q-bridge,2,one-vs-rest LR,C,1000.0
+Q-bridge,2,kNN label transfer,k,20
+Q-bridge,3,one-vs-rest LR,C,10000.0
+Q-bridge,3,kNN label transfer,k,40
+Q-bridge,4,one-vs-rest LR,C,100.0
+Q-bridge,4,kNN label transfer,k,80

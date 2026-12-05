@@ -1,0 +1,8 @@
+system,rival,diff,ci_low,ci_high
+Lookup + classifier,Mitigation lookup,0.0222,0.0055,0.04
+Lookup + classifier,Classifier (Q-bridge),0.0582,0.0132,0.1043
+Mitigation lookup,Classifier (Q-bridge),0.036,-0.0151,0.0867
+Mitigation lookup,Classifier (mitigation IDs),0.03,-0.0065,0.0694
+Classifier (Q-bridge),Stacked ranker,0.194,0.1254,0.2642
+Classifier (Q-basic),Stack without mitigation text,0.1554,0.0932,0.2248
+Stacked ranker,Popularity,0.1556,0.0862,0.2253

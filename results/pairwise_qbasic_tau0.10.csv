@@ -1,0 +1,19 @@
+view,metric,rival,method_mean,rival_mean,diff,wins,ties,losses,p_holm
+overall,ndcg@10,Stacked ranker without mitigation text (Q-basic signals + prior),0.7505,0.6929,0.0576,306,25,138,6.987473050059129e-18
+overall,ndcg@10,Popularity,0.7505,0.68,0.0706,302,37,130,4.702493293837262e-21
+overall,ndcg@10,TF-IDF (Q-basic),0.7505,0.1903,0.5603,455,7,7,3.294447008616401e-75
+overall,recall@20,Stacked ranker without mitigation text (Q-basic signals + prior),0.8203,0.7927,0.0276,150,238,81,8.146475539806127e-07
+overall,recall@20,Popularity,0.8203,0.7921,0.0282,154,258,57,2.78865340953415e-07
+overall,recall@20,TF-IDF (Q-basic),0.8203,0.2314,0.5889,449,16,4,4.3892603259291703e-75
+generic,ndcg@10,Stacked ranker without mitigation text (Q-basic signals + prior),0.7887,0.7316,0.0571,305,20,139,3.7907839092649626e-17
+generic,ndcg@10,Popularity,0.7887,0.7175,0.0712,302,32,130,1.3322368845497305e-20
+generic,ndcg@10,TF-IDF (Q-basic),0.7887,0.5222,0.2665,409,3,52,4.9723170924838875e-59
+generic,recall@20,Stacked ranker without mitigation text (Q-basic signals + prior),0.9801,0.9619,0.0182,98,337,29,8.08464704760619e-10
+generic,recall@20,Popularity,0.9801,0.9595,0.0205,101,345,18,2.0197214971292888e-11
+generic,recall@20,TF-IDF (Q-basic),0.9801,0.8617,0.1184,316,139,9,6.828230038421777e-48
+specific,ndcg@10,Stacked ranker without mitigation text (Q-basic signals + prior),0.3969,0.2415,0.1554,167,48,95,3.0953888879951775e-09
+specific,ndcg@10,Popularity,0.3969,0.1868,0.2101,198,58,54,8.187633691150237e-21
+specific,ndcg@10,TF-IDF (Q-basic),0.3969,0.1669,0.23,187,52,71,3.528830307317742e-18
+specific,recall@20,Stacked ranker without mitigation text (Q-basic signals + prior),0.6779,0.4686,0.2093,154,108,48,3.321599557292714e-14
+specific,recall@20,Popularity,0.6779,0.4857,0.1922,138,147,25,5.467369345133242e-16
+specific,recall@20,TF-IDF (Q-basic),0.6779,0.3407,0.3373,188,95,27,8.671969292833465e-23

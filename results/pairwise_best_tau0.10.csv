@@ -1,0 +1,55 @@
+view,metric,rival,method_mean,rival_mean,diff,wins,ties,losses,p_holm
+overall,ndcg@10,Mitigation lookup,0.8177,0.8082,0.0094,190,121,158,0.19515182504099118
+overall,ndcg@10,Classifier: one-vs-rest logistic regression (mitigation IDs),0.8177,0.822,-0.0043,149,109,211,0.19515182504099118
+overall,ndcg@10,Classifier: one-vs-rest logistic regression (Q-bridge),0.8177,0.8039,0.0137,163,218,88,1.248588236171367e-06
+overall,ndcg@10,Classifier: one-vs-rest logistic regression (Q-basic),0.8177,0.7505,0.0671,305,81,83,8.501194641831278e-33
+overall,ndcg@10,Stacked ranker (all text signals + prior),0.8177,0.7312,0.0864,363,29,77,7.55514160418413e-39
+overall,ndcg@10,Lee et al. 2026 (reproduction),0.8177,0.2785,0.5391,447,7,15,1.0833513682249538e-73
+overall,ndcg@10,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.8177,0.2229,0.5948,456,6,7,1.9697470759222195e-75
+overall,ndcg@10,TF-IDF (Q-bridge),0.8177,0.3031,0.5146,452,6,11,3.3130827799261165e-75
+overall,ndcg@10,Popularity,0.8177,0.68,0.1377,379,34,56,4.817508504780765e-52
+overall,recall@20,Mitigation lookup,0.8535,0.8451,0.0085,60,371,38,0.002509940808487741
+overall,recall@20,Classifier: one-vs-rest logistic regression (mitigation IDs),0.8535,0.8585,-0.005,79,289,101,1.0
+overall,recall@20,Classifier: one-vs-rest logistic regression (Q-bridge),0.8535,0.8517,0.0019,79,318,72,1.0
+overall,recall@20,Classifier: one-vs-rest logistic regression (Q-basic),0.8535,0.8203,0.0332,154,266,49,7.42529916053146e-13
+overall,recall@20,Stacked ranker (all text signals + prior),0.8535,0.8058,0.0478,193,217,59,2.771699282077804e-16
+overall,recall@20,Lee et al. 2026 (reproduction),0.8535,0.3197,0.5338,442,21,6,1.0972038760977692e-72
+overall,recall@20,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.8535,0.3335,0.5201,437,24,8,5.575325093563891e-71
+overall,recall@20,TF-IDF (Q-bridge),0.8535,0.3266,0.527,448,17,4,9.389809907013862e-75
+overall,recall@20,Popularity,0.8535,0.7921,0.0614,208,239,22,5.549393846982466e-28
+generic,ndcg@10,Mitigation lookup,0.8572,0.8446,0.0125,201,116,147,0.010020503712054351
+generic,ndcg@10,Classifier: one-vs-rest logistic regression (mitigation IDs),0.8572,0.8631,-0.006,145,114,205,0.0520495701439081
+generic,ndcg@10,Classifier: one-vs-rest logistic regression (Q-bridge),0.8572,0.8425,0.0147,163,215,86,2.6962524932448e-07
+generic,ndcg@10,Classifier: one-vs-rest logistic regression (Q-basic),0.8572,0.7887,0.0684,303,81,80,3.450501606465748e-33
+generic,ndcg@10,Stacked ranker (all text signals + prior),0.8572,0.7737,0.0834,358,27,79,1.3988670221083765e-36
+generic,ndcg@10,Lee et al. 2026 (reproduction),0.8572,0.6143,0.2429,419,5,40,3.912919553900392e-57
+generic,ndcg@10,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.8572,0.6818,0.1753,381,18,65,1.286977183576293e-45
+generic,ndcg@10,TF-IDF (Q-bridge),0.8572,0.5949,0.2622,422,5,37,1.025778585257479e-59
+generic,ndcg@10,Popularity,0.8572,0.7175,0.1397,377,28,59,4.302290152755859e-51
+generic,recall@20,Mitigation lookup,0.9832,0.9801,0.0031,25,428,11,0.0644110114867666
+generic,recall@20,Classifier: one-vs-rest logistic regression (mitigation IDs),0.9832,0.9809,0.0023,31,408,25,0.39925970393705207
+generic,recall@20,Classifier: one-vs-rest logistic regression (Q-bridge),0.9832,0.9848,-0.0016,22,414,28,0.7311389928131307
+generic,recall@20,Classifier: one-vs-rest logistic regression (Q-basic),0.9832,0.9801,0.0031,43,394,27,0.7311389928131307
+generic,recall@20,Stacked ranker (all text signals + prior),0.9832,0.9779,0.0053,60,371,33,0.0165721789126752
+generic,recall@20,Lee et al. 2026 (reproduction),0.9832,0.8993,0.0839,267,185,12,8.617366294271169e-40
+generic,recall@20,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.9832,0.9705,0.0127,67,374,23,0.00020076093432426677
+generic,recall@20,TF-IDF (Q-bridge),0.9832,0.8843,0.0989,289,165,10,1.0243040459182892e-43
+generic,recall@20,Popularity,0.9832,0.9595,0.0237,110,337,17,4.345060778667199e-14
+specific,ndcg@10,Mitigation lookup,0.5947,0.5725,0.0222,79,176,55,0.010514745081159373
+specific,ndcg@10,Classifier: one-vs-rest logistic regression (mitigation IDs),0.5947,0.5425,0.0522,133,88,89,0.000618788061084282
+specific,ndcg@10,Classifier: one-vs-rest logistic regression (Q-bridge),0.5947,0.5365,0.0582,142,90,78,0.0003165231971938882
+specific,ndcg@10,Classifier: one-vs-rest logistic regression (Q-basic),0.5947,0.3969,0.1978,190,56,64,1.9643399386363477e-18
+specific,ndcg@10,Stacked ranker (all text signals + prior),0.5947,0.3425,0.2522,216,19,75,2.2261734185996237e-18
+specific,ndcg@10,Lee et al. 2026 (reproduction),0.5947,0.251,0.3437,232,24,54,2.453147521685659e-27
+specific,ndcg@10,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.5947,0.2588,0.3359,234,27,49,4.7069190060537944e-27
+specific,ndcg@10,TF-IDF (Q-bridge),0.5947,0.2379,0.3567,237,21,52,4.214925182276106e-27
+specific,ndcg@10,Popularity,0.5947,0.1868,0.4079,247,41,22,2.874026366664631e-41
+specific,recall@20,Mitigation lookup,0.8001,0.7764,0.0237,21,287,2,0.001091798350793186
+specific,recall@20,Classifier: one-vs-rest logistic regression (mitigation IDs),0.8001,0.7726,0.0275,47,236,27,0.025359732700053834
+specific,recall@20,Classifier: one-vs-rest logistic regression (Q-bridge),0.8001,0.7506,0.0495,67,208,35,0.010269661999234158
+specific,recall@20,Classifier: one-vs-rest logistic regression (Q-basic),0.8001,0.6779,0.1221,107,177,26,4.171823791308214e-09
+specific,recall@20,Stacked ranker (all text signals + prior),0.8001,0.6053,0.1947,156,110,44,1.629046506857704e-11
+specific,recall@20,Lee et al. 2026 (reproduction),0.8001,0.4408,0.3593,195,87,28,2.7040228426537583e-24
+specific,recall@20,Fine-tuned bi-encoder ATTACK-BERT (SMSI-style),0.8001,0.4481,0.352,193,87,30,1.9048484919648538e-23
+specific,recall@20,TF-IDF (Q-bridge),0.8001,0.4084,0.3917,209,69,32,7.956804077643367e-27
+specific,recall@20,Popularity,0.8001,0.4857,0.3144,183,120,7,8.218517076071929e-30

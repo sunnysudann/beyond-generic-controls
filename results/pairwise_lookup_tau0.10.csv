@@ -1,0 +1,25 @@
+view,metric,rival,method_mean,rival_mean,diff,wins,ties,losses,p_holm
+overall,ndcg@10,Classifier: one-vs-rest logistic regression (Q-bridge),0.8082,0.8039,0.0043,202,87,180,0.30491595179177966
+overall,ndcg@10,Classifier: one-vs-rest logistic regression (mitigation IDs),0.8082,0.822,-0.0137,139,116,214,0.0010429668370322753
+overall,ndcg@10,Stacked ranker (all text signals + prior),0.8082,0.7312,0.077,346,29,94,7.791515250677923e-30
+overall,ndcg@10,Popularity,0.8082,0.68,0.1283,374,37,58,8.545512144318244e-48
+overall,recall@20,Classifier: one-vs-rest logistic regression (Q-bridge),0.8451,0.8517,-0.0066,94,264,111,0.09572917100418096
+overall,recall@20,Classifier: one-vs-rest logistic regression (mitigation IDs),0.8451,0.8585,-0.0134,61,305,103,0.00343953583608228
+overall,recall@20,Stacked ranker (all text signals + prior),0.8451,0.8058,0.0393,188,212,69,1.6235163695229322e-09
+overall,recall@20,Popularity,0.8451,0.7921,0.0529,194,248,27,2.1079713449735494e-21
+generic,ndcg@10,Classifier: one-vs-rest logistic regression (Q-bridge),0.8446,0.8425,0.0021,190,81,193,0.8610396205808712
+generic,ndcg@10,Classifier: one-vs-rest logistic regression (mitigation IDs),0.8446,0.8631,-0.0185,131,113,220,3.618437255793835e-06
+generic,ndcg@10,Stacked ranker (all text signals + prior),0.8446,0.7737,0.0709,343,27,94,8.665651067559405e-26
+generic,ndcg@10,Popularity,0.8446,0.7175,0.1271,361,33,70,1.353351516277606e-44
+generic,recall@20,Classifier: one-vs-rest logistic regression (Q-bridge),0.9801,0.9848,-0.0047,27,389,48,0.09831009538712052
+generic,recall@20,Classifier: one-vs-rest logistic regression (mitigation IDs),0.9801,0.9809,-0.0008,28,400,36,0.8592628767729549
+generic,recall@20,Stacked ranker (all text signals + prior),0.9801,0.9779,0.0022,58,362,44,0.37407458438654384
+generic,recall@20,Popularity,0.9801,0.9595,0.0206,105,339,20,3.4381796004878696e-11
+specific,ndcg@10,Classifier: one-vs-rest logistic regression (Q-bridge),0.5725,0.5365,0.036,135,74,101,0.05915090794410685
+specific,ndcg@10,Classifier: one-vs-rest logistic regression (mitigation IDs),0.5725,0.5425,0.03,124,92,94,0.05915090794410685
+specific,ndcg@10,Stacked ranker (all text signals + prior),0.5725,0.3425,0.2301,207,20,83,7.186202196901305e-15
+specific,ndcg@10,Popularity,0.5725,0.1868,0.3857,241,52,17,5.036817183063531e-40
+specific,recall@20,Classifier: one-vs-rest logistic regression (Q-bridge),0.7764,0.7506,0.0257,67,196,47,0.3056512604979484
+specific,recall@20,Classifier: one-vs-rest logistic regression (mitigation IDs),0.7764,0.7726,0.0038,38,236,36,0.5585382677234753
+specific,recall@20,Stacked ranker (all text signals + prior),0.7764,0.6053,0.171,151,109,50,5.2949014737712414e-09
+specific,recall@20,Popularity,0.7764,0.4857,0.2906,177,127,6,5.195193074435046e-29

@@ -1,0 +1,13 @@
+tau,system,generic_ndcg10,specific_ndcg10,specific_p
+0.05,Popularity,0.7019,0.1103,nan
+0.05,Mitigation lookup,0.8312,0.4363,1.3352071603786693e-26
+0.05,Mitigation lookup + classifier (tuned mix),0.8406,0.4635,1.1909661970035603e-27
+0.1,Popularity,0.7175,0.1868,nan
+0.1,Mitigation lookup,0.8446,0.5725,1.2592042957658828e-40
+0.1,Mitigation lookup + classifier (tuned mix),0.8572,0.5947,6.386725259254735e-42
+0.15,Popularity,0.7215,0.1694,nan
+0.15,Mitigation lookup,0.8481,0.5323,5.561393263685002e-41
+0.15,Mitigation lookup + classifier (tuned mix),0.8608,0.551,1.697732785604591e-42
+0.2,Popularity,0.7383,0.264,nan
+0.2,Mitigation lookup,0.8582,0.5589,2.7651572903643116e-43
+0.2,Mitigation lookup + classifier (tuned mix),0.8733,0.5781,2.5159779426831363e-45

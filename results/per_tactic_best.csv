@@ -1,0 +1,40 @@
+system,tactic,n,specific_ndcg10
+Popularity,collection,23,0.2322
+Popularity,command-and-control,20,0.2232
+Popularity,credential-access,50,0.1607
+Popularity,defense-evasion,90,0.1745
+Popularity,discovery,7,0.0454
+Popularity,execution,27,0.2817
+Popularity,exfiltration,12,0.1396
+Popularity,impact,25,0.2492
+Popularity,initial-access,19,0.1214
+Popularity,lateral-movement,17,0.2018
+Popularity,persistence,65,0.1851
+Popularity,privilege-escalation,50,0.2199
+Popularity,reconnaissance,6,0.086
+Mitigation lookup,collection,23,0.4788
+Mitigation lookup,command-and-control,20,0.4123
+Mitigation lookup,credential-access,50,0.4604
+Mitigation lookup,defense-evasion,90,0.5851
+Mitigation lookup,discovery,7,0.4332
+Mitigation lookup,execution,27,0.6039
+Mitigation lookup,exfiltration,12,0.6333
+Mitigation lookup,impact,25,0.9263
+Mitigation lookup,initial-access,19,0.5078
+Mitigation lookup,lateral-movement,17,0.5618
+Mitigation lookup,persistence,65,0.5362
+Mitigation lookup,privilege-escalation,50,0.5566
+Mitigation lookup,reconnaissance,6,0.6667
+Mitigation lookup + classifier (tuned mix),collection,23,0.5018
+Mitigation lookup + classifier (tuned mix),command-and-control,20,0.4772
+Mitigation lookup + classifier (tuned mix),credential-access,50,0.5013
+Mitigation lookup + classifier (tuned mix),defense-evasion,90,0.6086
+Mitigation lookup + classifier (tuned mix),discovery,7,0.4848
+Mitigation lookup + classifier (tuned mix),execution,27,0.6481
+Mitigation lookup + classifier (tuned mix),exfiltration,12,0.6007
+Mitigation lookup + classifier (tuned mix),impact,25,0.9119
+Mitigation lookup + classifier (tuned mix),initial-access,19,0.6218
+Mitigation lookup + classifier (tuned mix),lateral-movement,17,0.5777
+Mitigation lookup + classifier (tuned mix),persistence,65,0.5612
+Mitigation lookup + classifier (tuned mix),privilege-escalation,50,0.5852
+Mitigation lookup + classifier (tuned mix),reconnaissance,6,0.6667
